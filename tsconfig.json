@@ -1,0 +1,20 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "paths": {
+      "@/*": ["./*"]
+    },
+    "resolveJsonModule": true
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    "nativewind-env.d.ts",
+    "amplify.ts" 
+  ],
+  "exclude": [
+    "node_modules",
+    "amplify" // IMPORTANT: Exclude the backend logic from the frontend build
+  ]
+}

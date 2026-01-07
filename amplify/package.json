@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "infrastructure": {
+    "auth": {
+      "user_pool_id": "local_user_pool"
+    },
+    "data": {
+      "url": "http://localhost:20002/graphql",
+      "aws_region": "us-east-1",
+      "default_authorization_type": "API_KEY",
+      "authorization_types": ["API_KEY"],
+      "api_key": "da2-fakeApiId123456"
+    }
+  }
+}
