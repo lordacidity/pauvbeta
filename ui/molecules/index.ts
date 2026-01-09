@@ -17,3 +17,6 @@ export * from './TradeKeypad';
 export * from './TradeModal';
 export * from './TradeSubmitButton';
 export * from './SplashHero';
+export * from './IssuerForm';
+
+

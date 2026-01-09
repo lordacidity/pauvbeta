@@ -16,8 +16,8 @@
     --color-box: #000000;
     --color-border: #404040;
 
-    --font-fira: "FiraCode_400Regular";
-    --font-fira-semibold: "FiraCode_600SemiBold";
-    --font-fira-bold: "FiraCode_700Bold";
+    --font-fira: FiraCode_400Regular;
+    --font-fira-semibold: FiraCode_600SemiBold;
+    --font-fira-bold: FiraCode_700Bold;
   }
 }

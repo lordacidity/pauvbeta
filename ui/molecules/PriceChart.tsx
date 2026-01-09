@@ -1,7 +1,7 @@
 import { View } from 'react-native';
 import { Image } from 'expo-image';
 import { useMemo } from 'react';
-import { AppText } from '@/ui/atoms';
+import { AppText } from '@/ui/atoms/AppText';
 
 const pauvGold = require('../../assets/pauv_logo_gold.png');
 

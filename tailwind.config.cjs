@@ -18,9 +18,9 @@ module.exports = {
         textPrimary: "#FFFFFF",
       },
       fontFamily: {
-        fira: ["var(--font-fira)"],
-        "fira-semibold": ["var(--font-fira-semibold)"],
-        "fira-bold": ["var(--font-fira-bold)"],
+        fira: "var(--font-fira)",
+        "fira-semibold": "var(--font-fira-semibold)",
+        "fira-bold": "var(--font-fira-bold)",
       },
       fontSize: {
         // New defaults

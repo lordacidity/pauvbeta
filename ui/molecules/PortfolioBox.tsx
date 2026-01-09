@@ -1,7 +1,7 @@
 import { View } from 'react-native';
 import { Image } from 'expo-image';
 import { Svg, Polyline } from 'react-native-svg';
-import { AppText } from '@/ui/atoms';
+import { AppText } from '@/ui/atoms/AppText';
 import { palette } from '@/ui/theme/tokens';
 
 export type PortfolioBoxProps = {
@@ -44,7 +44,7 @@ export function PortfolioBox({ totalValue, performancePercent }: PortfolioBoxPro
 
   return (
     <View className="w-full bg-background">
-      <AppText className="text-boxOutline text-small-medium mb-3">Total Portfolio Value</AppText>
+      <AppText className="text-boxOutline text-small-medium mb-1">Total Portfolio Value</AppText>
       <View className="flex-row items-center justify-between">
         <AppText
           weight="bold"

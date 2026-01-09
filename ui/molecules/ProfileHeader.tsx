@@ -1,22 +1,28 @@
 import { useState } from 'react';
 import { View } from 'react-native';
-import { Image } from 'expo-image';
+import { Image, ImageSourcePropType } from 'expo-image';
 import { cssInterop } from 'nativewind';
-import { AppText } from '@/ui/atoms';
+import { AppText } from '@/ui/atoms/AppText';
 
 export type ProfileHeaderProps = {
   name: string;
   headline: string;
-  imageUrl: string;
+  imageUrl?: string;
+  imageSource?: ImageSourcePropType;
   bio?: string;
 };
 
 cssInterop(Image, { className: "style" });
 
-export function ProfileHeader({ name, headline, imageUrl, bio }: ProfileHeaderProps) {
+export function ProfileHeader({ name, headline, imageUrl, imageSource, bio }: ProfileHeaderProps) {
   const [loadFailed, setLoadFailed] = useState(false);
   const placeholderImage = require('../../assets/placeholder.png');
-  const displaySource = !imageUrl || loadFailed ? placeholderImage : { uri: imageUrl };
+  const displaySource =
+    imageSource && !loadFailed
+      ? imageSource
+      : imageUrl && !loadFailed
+        ? { uri: imageUrl }
+        : placeholderImage;
 
   return (
     <View className="flex-col gap-2 w-full">

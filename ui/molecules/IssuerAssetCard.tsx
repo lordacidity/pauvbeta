@@ -1,6 +1,6 @@
 import { View, Pressable } from 'react-native';
 import { router } from 'expo-router';
-import { AppText } from '@/ui/atoms';
+import { AppText } from '@/ui/atoms/AppText';
 
 export type IssuerAssetCardProps = {
   name: string;

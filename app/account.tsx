@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Button, AppText } from '@/ui/atoms';
+import { Button } from '@/ui/atoms/Button';
+import { AppText } from '@/ui/atoms/AppText';
 
 export default function AccountScreen() {
   const [myInfoExpanded, setMyInfoExpanded] = useState(false);

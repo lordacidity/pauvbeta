@@ -1,16 +1,19 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Pressable, View } from 'react-native';
-import { AppText } from '@/ui/atoms';
-import { TradeModal } from '@/ui/molecules';
+import { AppText } from '@/ui/atoms/AppText';
+import { TradeModal } from './TradeModal';
 
 export type TradeBoxProps = {
   price: number;
   ticker?: string;
 };
 
+type SubmitStatus = 'idle' | 'sending' | 'success';
+
 export function TradeBox({ price, ticker = 'STOCK' }: TradeBoxProps) {
   const [modalVisible, setModalVisible] = useState(false);
   const [tradeType, setTradeType] = useState<'buy' | 'sell'>('buy');
+  const [submitStatus, setSubmitStatus] = useState<SubmitStatus>('idle');
 
   const handleBuyPress = () => {
     setTradeType('buy');
@@ -29,8 +32,29 @@ export function TradeBox({ price, ticker = 'STOCK' }: TradeBoxProps) {
   const handleSubmit = (quantity: number) => {
     // TODO: Implement actual buy/sell logic
     console.log(`${tradeType} ${quantity} PV at $${price}`);
-    setModalVisible(false);
+    setSubmitStatus('sending');
   };
+
+  useEffect(() => {
+    if (submitStatus === 'sending') {
+      const sendingTimer = setTimeout(() => {
+        setSubmitStatus('success');
+      }, 2000);
+
+      return () => clearTimeout(sendingTimer);
+    } else if (submitStatus === 'success') {
+      const successTimer = setTimeout(() => {
+        setModalVisible(false);
+        // Reset status after a delay to ensure modal is closed before resetting
+        // or rely on modal closing animation. 
+        // Setting it immediately might cause a flash of the form if the modal is still visible.
+        // However, we want to reset it for next time.
+        setTimeout(() => setSubmitStatus('idle'), 300);
+      }, 2000);
+
+      return () => clearTimeout(successTimer);
+    }
+  }, [submitStatus]);
 
   return (
     <View className="flex-col gap-3 w-full">
@@ -72,6 +96,7 @@ export function TradeBox({ price, ticker = 'STOCK' }: TradeBoxProps) {
         tradeType={tradeType}
         price={price}
         ticker={ticker}
+        status={submitStatus}
         onClose={handleClose}
         onSubmit={handleSubmit}
       />

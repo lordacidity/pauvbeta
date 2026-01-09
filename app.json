@@ -1,10 +1,10 @@
 {
   "expo": {
-    "name": "pauvbeta",
+    "name": "Pauv",
     "slug": "pauvbeta",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/squareicon.png",
     "userInterfaceStyle": "light",
     "splash": {
       "image": "./assets/splash.png",
@@ -16,7 +16,11 @@
     ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.pauvbeta.app"
+      "bundleIdentifier": "com.lacid.pauvapp",
+      "icon": "./assets/squareicon.png",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -44,6 +48,7 @@
     },
     "updates": {
       "url": "https://u.expo.dev/8c7a4a11-9c86-4205-9626-621832fff2ea"
-    }
+    },
+    "owner": "lacid"
   }
 }

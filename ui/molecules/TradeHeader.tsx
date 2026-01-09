@@ -1,5 +1,5 @@
 import { Pressable, View } from 'react-native';
-import { AppText } from '@/ui/atoms';
+import { AppText } from '@/ui/atoms/AppText';
 
 type TradeHeaderProps = {
   ticker: string;

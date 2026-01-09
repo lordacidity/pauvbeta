@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import { KeypadButton } from '@/ui/atoms';
+import { KeypadButton } from '@/ui/atoms/KeypadButton';
 
 type TradeKeypadProps = {
   onKeyPress: (key: string) => void;

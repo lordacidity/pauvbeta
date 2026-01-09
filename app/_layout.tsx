@@ -8,9 +8,8 @@ import { SafeAreaProvider, SafeAreaView, initialWindowMetrics, useSafeAreaInsets
 import { Image } from 'expo-image';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts, FiraCode_400Regular, FiraCode_500Medium, FiraCode_600SemiBold, FiraCode_700Bold } from '@expo-google-fonts/fira-code';
-import { SplashHero } from '@/ui/molecules';
-import '@/lib/amplify';
-import { AppText } from '@/ui/atoms';
+import { SplashHero } from '@/ui/molecules/SplashHero';
+import { AppText } from '@/ui/atoms/AppText';
 import { palette } from '@/ui/theme/tokens';
 
 
@@ -28,14 +27,14 @@ const issuerImageUrls = [
   'https://images.unsplash.com/photo-1524502397800-2eeaad7c3fe5?auto=format&fit=facearea&facepad=2&w=256&h=256&q=80',
 ];
 
-const localImages = [
+const localImages: number[] = [
   require('../assets/pauv_logo_gold.png'),
   require('../assets/pauv_logo_black.png'),
   require('../assets/issuers.png'),
-  require('../assets/leaderboard.png'),
+  require('../assets/application.png'),
   require('../assets/assets.png'),
   require('../assets/account.png'),
-] as const;
+];
 
 function SplashOverlay({ onAnimationFinish }: { onAnimationFinish: () => void }) {
   const insets = useSafeAreaInsets();
@@ -91,7 +90,7 @@ function SplashOverlay({ onAnimationFinish }: { onAnimationFinish: () => void })
 
 const icons = {
   issuers: require('../assets/issuers.png'),
-  leaderboard: require('../assets/leaderboard.png'),
+  application: require('../assets/application.png'),
   assets: require('../assets/assets.png'),
   account: require('../assets/account.png'),
 } as const;
@@ -110,27 +109,18 @@ function renderIcon(key: keyof typeof icons) {
 }
 
 export default function RootLayout() {
-  const [fontsLoaded] = useFonts({
+  const [fontsLoaded, error] = useFonts({
     FiraCode_400Regular,
     FiraCode_500Medium,
     FiraCode_600SemiBold,
     FiraCode_700Bold,
   });
 
-  const [splashVisible, setSplashVisible] = useState(true);
-
   useEffect(() => {
-    if (!fontsLoaded) return;
-    const defaultStyle = { fontFamily: 'FiraCode_400Regular' } as const;
+    if (error) throw error;
+  }, [error]);
 
-    (Text as any).defaultProps = (Text as any).defaultProps || {};
-    const textExisting = (Text as any).defaultProps.style;
-    (Text as any).defaultProps.style = [defaultStyle, textExisting].flat().filter(Boolean);
-
-    (TextInput as any).defaultProps = (TextInput as any).defaultProps || {};
-    const inputExisting = (TextInput as any).defaultProps.style;
-    (TextInput as any).defaultProps.style = [defaultStyle, inputExisting].flat().filter(Boolean);
-  }, [fontsLoaded]);
+  const [splashVisible, setSplashVisible] = useState(true);
 
   if (!fontsLoaded) {
     return null;
@@ -140,7 +130,7 @@ export default function RootLayout() {
   const isWeb = Platform.OS === 'web';
   const navLinks = [
     { href: '/issuers', label: 'Issuers' },
-    { href: '/leaderboard', label: 'Leaderboard' },
+    { href: '/application', label: 'Application' },
     { href: '/assets', label: 'Assets' },
   ];
 
@@ -202,7 +192,6 @@ export default function RootLayout() {
               initialRouteName="issuers"
               screenOptions={{
                 headerShown: false,
-                unmountOnBlur: true,
                 tabBarActiveTintColor: palette.textPrimary,
                 tabBarInactiveTintColor: palette.boxOutline,
                 tabBarShowLabel: false,
@@ -219,15 +208,15 @@ export default function RootLayout() {
             >
               {/* Index redirects to issuers, so we can keep it hidden or just handled by router */}
               <Tabs.Screen name="index" options={{ href: null, tabBarStyle: { display: 'none' } }} />
-              <Tabs.Screen name="issuer/[ticker]" options={{ href: null, tabBarStyle: { display: 'none' } }} />
+              <Tabs.Screen name="issuer/[ticker]" options={{ href: null }} />
 
               <Tabs.Screen
                 name="issuers"
                 options={{ title: 'Issuers', tabBarLabel: 'Issuers', tabBarIcon: renderIcon('issuers') }}
               />
               <Tabs.Screen
-                name="leaderboard"
-                options={{ title: 'Leaderboard', tabBarLabel: 'Leaderboard', tabBarIcon: renderIcon('leaderboard') }}
+                name="application"
+                options={{ title: 'Application', tabBarLabel: 'Application', tabBarIcon: renderIcon('application') }}
               />
               <Tabs.Screen
                 name="assets"

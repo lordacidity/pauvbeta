@@ -3,7 +3,8 @@ import { Pressable, View } from 'react-native';
 import { Image, ImageSourcePropType } from 'expo-image';
 import { cssInterop } from 'nativewind';
 import { useRouter } from 'expo-router';
-import { AppText, Badge } from '@/ui/atoms';
+import { AppText } from '@/ui/atoms/AppText';
+import { Badge } from '@/ui/atoms/Badge';
 
 cssInterop(Image, { className: "style" });
 
@@ -16,6 +17,7 @@ export type IssuerCardProps = {
   change: string;
   tag: string;
   imageUrl?: string;
+  imageSource?: ImageSourcePropType;
 };
 
 // Example random data for testing
@@ -27,15 +29,17 @@ export const MOCK_ISSUER_DATA: IssuerCardProps = {
   tag: 'Technology',
 };
 
-export function IssuerCard({ name, ticker, price, change, tag, imageUrl }: IssuerCardProps) {
+export function IssuerCard({ name, ticker, price, change, tag, imageUrl, imageSource }: IssuerCardProps) {
   const [loadFailed, setLoadFailed] = useState(false);
   const router = useRouter();
   
   // Use local placeholder if no URL or if loading failed
-  const imageSource: ImageSourcePropType = 
-    imageUrl && !loadFailed 
-      ? { uri: imageUrl } 
-      : placeholderImage;
+  const resolvedSource: ImageSourcePropType = 
+    (imageSource && !loadFailed)
+      ? imageSource
+      : imageUrl && !loadFailed
+        ? { uri: imageUrl }
+        : placeholderImage;
   
   // Determine if change is positive or negative
   const isPositive = change.startsWith('+');
@@ -48,7 +52,7 @@ export function IssuerCard({ name, ticker, price, change, tag, imageUrl }: Issue
     >
       <View className="w-[100px] h-[100px] md:w-[120px] md:h-[120px] rounded-2xl bg-box shrink-0">
         <Image
-          source={imageSource}
+          source={resolvedSource}
           onError={() => setLoadFailed(true)}
           className="w-full h-full rounded-2xl"
           contentFit="cover"

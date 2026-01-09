@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import { AppText } from '@/ui/atoms';
+import { AppText } from '@/ui/atoms/AppText';
 import { PauvLogo } from '@/ui/atoms/PauvLogo';
 
 export type SplashHeroProps = {

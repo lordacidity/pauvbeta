@@ -1,20 +1,25 @@
-import { View, ViewProps } from 'react-native';
-import { AppText } from '@/ui/atoms';
+import { View, ViewProps, Pressable } from 'react-native';
+import { AppText } from '@/ui/atoms/AppText';
 
 export type TagCardProps = {
   name: string;
   issuerCount: number;
   marketCap: string;
+  isActive?: boolean;
+  onPress?: () => void;
   className?: ViewProps['className'];
 };
 
-export function TagCard({ name, issuerCount, marketCap, className }: TagCardProps) {
+export function TagCard({ name, issuerCount, marketCap, isActive, onPress, className }: TagCardProps) {
   return (
-    <View className={`rounded-2xl p-0.5 ${className ?? ''}`}>
+    <Pressable
+      onPress={onPress}
+      className={`rounded-2xl p-2 ${isActive ? 'bg-boxLight border border-logoAccent' : 'bg-transparent border border-transparent'} ${className ?? ''}`}
+    >
       <View className="flex-col">
         <AppText
           weight="bold"
-          className="text-medium text-textPrimary"
+          className={`text-medium ${isActive ? 'text-logoAccent' : 'text-textPrimary'}`}
         >
           {name}
         </AppText>
@@ -33,6 +38,6 @@ export function TagCard({ name, issuerCount, marketCap, className }: TagCardProp
           </AppText>
         </View>
       </View>
-    </View>
+    </Pressable>
   );
 }
